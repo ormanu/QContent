@@ -4,6 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -64,35 +65,20 @@ public class V2TridentItem extends TridentItem {
         int chargeTime = this.getUseDuration(stack, livingEntity) - timeLeft;
         if (chargeTime < 10) return false;
 
-        // Cost if NOT in water/rain
-        if (!player.isInWaterOrRain()) {
-            if (!level.isClientSide()) {
-                if (player.totalExperience > 0) {
-                    player.giveExperienceLevels(-1); // remove 1 XP level
-                } else {
-                    player.hurt(player.damageSources().magic(), 2.0F); // 1 heart = 2.0F
-                }
+        // Cost if NOT in water/rain (server-side only)
+        if (!player.isInWaterOrRain() && level instanceof ServerLevel serverLevel) {
+            if (player.totalExperience > 0) {
+                player.giveExperienceLevels(-1); // remove 1 XP level
+            } else {
+                player.hurtServer(serverLevel, player.damageSources().magic(), 2.0F); // 1 heart = 2.0F
             }
         }
 
         // --- Riptide launch ---
-        float yaw = player.getYRot();
-        float pitch = player.getXRot();
-
-        float x = -Mth.sin(yaw * ((float)Math.PI / 180F)) * Mth.cos(pitch * ((float)Math.PI / 180F));
-        float y = -Mth.sin(pitch * ((float)Math.PI / 180F));
-        float z =  Mth.cos(yaw * ((float)Math.PI / 180F)) * Mth.cos(pitch * ((float)Math.PI / 180F));
-
-        float len = Mth.sqrt(x * x + y * y + z * z);
         float power = 3.0F * ((1.0F + (float) riptide) / 4.0F);
+        Vec3 launch = player.getLookAngle().normalize().scale(power);
+        player.push(launch.x, launch.y, launch.z);
 
-        x *= power / len;
-        y *= power / len;
-        z *= power / len;
-
-        player.push(x, y, z);
-
-        // 26.1 signature: (durationTicks, damage, itemStack)
         player.startAutoSpinAttack(20, 8.0F, stack);
 
         if (player.onGround()) {
@@ -107,13 +93,15 @@ public class V2TridentItem extends TridentItem {
 
         level.playSound(null, player.blockPosition(), soundHolder.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
 
-        if (!level.isClientSide()) {
+        if (level instanceof ServerLevel) {
             stack.hurtAndBreak(1, player, player.getUsedItemHand());
         }
 
         player.awardStat(Stats.ITEM_USED.get(this));
         return false;
     }
+
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay displayComponent, Consumer<Component> textConsumer, TooltipFlag type) {
         textConsumer.accept(Component.translatable("itemTooltip.qcontent.v2trident").withStyle(ChatFormatting.AQUA));

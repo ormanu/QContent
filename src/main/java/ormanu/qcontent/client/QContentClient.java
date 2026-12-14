@@ -12,14 +12,12 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.Identifier;
 import ormanu.qcontent.QContent;
+import ormanu.qcontent.client.hud.FireworkHudOverlay;
 import ormanu.qcontent.client.particle.SculkSweepParticle;
 import ormanu.qcontent.client.particle.ScytheSweepParticle;
-import ormanu.qcontent.client.render.BackpackTrinketRenderer;
-import ormanu.qcontent.client.render.CrowGeoRenderer;
-import ormanu.qcontent.client.render.SlimArmorRenderer;
+import ormanu.qcontent.client.render.*;
 import ormanu.qcontent.entity.ModEntityModelLayers;
 import ormanu.qcontent.entity.ModEntityTypes;
-import ormanu.qcontent.client.render.TrainingDummyRenderer;
 import ormanu.qcontent.items.ModItems;
 import ormanu.qcontent.network.OpenBackpackPayload;
 import ormanu.qcontent.network.ToggleHoodPayload;
@@ -30,13 +28,14 @@ public class QContentClient implements ClientModInitializer {
     public static KeyMapping toggleHoodKey;
     public static KeyMapping toggleMagnetKey;
     public static KeyMapping openBackpackKey;
-
-    // 1. Leave this uninitialized at the class level so it doesn't run during DataGen
     public static KeyMapping.Category CATEGORY;
 
     @Override
     public void onInitializeClient() {
-        // 2. Safely initialize the category only when the client environment spins up
+
+        // HUD
+        FireworkHudOverlay.register();
+
         CATEGORY = KeyMapping.Category.register(
                 Identifier.fromNamespaceAndPath(QContent.MOD_ID, "qcontent")
         );
@@ -48,8 +47,11 @@ public class QContentClient implements ClientModInitializer {
         EntityRenderers.register(ModEntityTypes.CROW, CrowGeoRenderer::new);
         EntityRenderers.register(ModEntityTypes.TRAINING_DUMMY, TrainingDummyRenderer::new);
 
-        BackpackTrinketRenderer renderer = new BackpackTrinketRenderer();
-        TrinketRendererRegistry.registerRenderer(ModItems.POUCH, renderer);
+        BackpackTrinketRenderer pouchrenderer = new BackpackTrinketRenderer();
+        TrinketRendererRegistry.registerRenderer(ModItems.POUCH, pouchrenderer);
+
+        SantaHatTrinketRenderer hatrenderer = new SantaHatTrinketRenderer();
+        TrinketRendererRegistry.registerRenderer(ModItems.SANTA_HAT, hatrenderer);
 
         ArmorRenderer.register(
                 new SlimArmorRenderer(),
@@ -59,7 +61,6 @@ public class QContentClient implements ClientModInitializer {
                 ModItems.REFINED_BOOTS
         );
 
-        // 3. The rest of your keybind registrations will now safely use the initialized CATEGORY
         toggleHoodKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.qcontent.toggle_hood",
                 InputConstants.Type.KEYBOARD,

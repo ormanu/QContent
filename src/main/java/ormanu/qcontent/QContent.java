@@ -9,7 +9,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ormanu.qcontent.advancement.ModCriteria;
 import ormanu.qcontent.blocks.ModBlocks;
+import ormanu.qcontent.component.ModDataComponents;
 import ormanu.qcontent.config.QConfig;
 import ormanu.qcontent.entity.ModEntityTypes;
 import ormanu.qcontent.network.ModNetworks;
@@ -33,6 +35,8 @@ public class QContent implements ModInitializer {
 		ModBlocks.initialize();
 		ModSpawns.initialize();
 		ModNetworks.initialize();
+		ModCriteria.initialize();
+		//ModDataComponents.initialize();
 
 		ModEntityTypes.registerModEntityTypes();
 		ModEntityTypes.registerAttributes();

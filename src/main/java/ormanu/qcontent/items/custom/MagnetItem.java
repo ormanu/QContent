@@ -201,6 +201,7 @@ public class MagnetItem extends Item {
         return customData.copyTag().getBoolean("MagnetActive").orElse(false);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay displayComponent,
                                 Consumer<Component> textConsumer, TooltipFlag type) {

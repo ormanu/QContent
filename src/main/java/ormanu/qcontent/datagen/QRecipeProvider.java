@@ -30,7 +30,7 @@ public class QRecipeProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 HolderLookup.RegistryLookup<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
 
-                //items
+                // ITEMS
                 shaped(RecipeCategory.COMBAT, ModItems.LongSword, 1)
                         .pattern(" e ")
                         .pattern(" c ")
@@ -40,6 +40,7 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('s', Items.STICK)
                         .unlockedBy(getHasName(Items.ECHO_SHARD), has(Items.ECHO_SHARD))
                         .save(output);
+
                 shaped(RecipeCategory.COMBAT, ModItems.V2Trident, 1)
                         .pattern(" e ")
                         .pattern(" a ")
@@ -49,6 +50,7 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('s', Items.STICK)
                         .unlockedBy(getHasName(Items.ECHO_SHARD), has(Items.ECHO_SHARD))
                         .save(output);
+
                 shaped(RecipeCategory.MISC, ModItems.Refined_Ingot, 1)
                         .pattern(" g ")
                         .pattern(" dn")
@@ -57,6 +59,7 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('n', Items.NETHERITE_SCRAP)
                         .unlockedBy(getHasName(Items.NETHERITE_SCRAP), has(Items.NETHERITE_SCRAP))
                         .save(output);
+
                 shaped(RecipeCategory.COMBAT, ModItems.Scythe, 1)
                         .pattern(" rr")
                         .pattern(" r ")
@@ -65,6 +68,7 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('s', Items.STICK)
                         .unlockedBy(getHasName(ModItems.Refined_Ingot), has(ModItems.Refined_Ingot))
                         .save(output);
+
                 shaped(RecipeCategory.COMBAT, ModItems.RefinedSword, 1)
                         .pattern(" r ")
                         .pattern(" r ")
@@ -73,6 +77,7 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('s', Items.STICK)
                         .unlockedBy(getHasName(ModItems.Refined_Ingot), has(ModItems.Refined_Ingot))
                         .save(output);
+
                 shaped(RecipeCategory.DECORATIONS, ModItems.TRAINING_DUMMY_SPAWN_EGG, 1)
                         .pattern(" h ")
                         .pattern(" s ")
@@ -82,6 +87,7 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('l', ItemTags.WOODEN_SLABS)
                         .unlockedBy(getHasName(Items.HAY_BLOCK), has(Items.HAY_BLOCK))
                         .save(output);
+
                 shaped(RecipeCategory.MISC, ModItems.POUCH, 1)
                         .pattern("ldl")
                         .pattern("lbl")
@@ -90,15 +96,15 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('l', Items.LEATHER)
                         .unlockedBy(getHasName(Items.BUNDLE), has(Items.BUNDLE))
                         .save(output);
-                //blocks
-                shaped(RecipeCategory.DECORATIONS, ModBlocks.TeddyBear, 1)
-                        .pattern(" b ")
-                        .pattern(" sw")
-                        .define('b', Items.DYE.brown())
-                        .define('s', Items.STRING)
-                        .define('w', ItemTags.WOOL)
-                        .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
+
+                shaped(RecipeCategory.MISC, ModItems.SANTA_HAT, 1)
+                        .pattern(" rw")
+                        .pattern(" w ")
+                        .define('r', Items.DYE.red())
+                        .define('w', Items.DYE.white())
+                        .unlockedBy(getHasName(Items.DYE.red()), has(Items.DYE.red()))
                         .save(output);
+
                 shaped(RecipeCategory.TOOLS, ModItems.MAGNET, 1)
                         .pattern("r r")
                         .pattern("i i")
@@ -107,6 +113,17 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('r', Items.REDSTONE)
                         .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                         .save(output);
+
+                // BLOCKS
+                shaped(RecipeCategory.DECORATIONS, ModBlocks.TeddyBear, 1)
+                        .pattern(" b ")
+                        .pattern(" sw")
+                        .define('b', Items.DYE.brown())
+                        .define('s', Items.STRING)
+                        .define('w', ItemTags.WOOL)
+                        .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
+                        .save(output);
+
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CALCITE_STAIRS, 4)
                         .pattern("c  ")
                         .pattern("cc ")
@@ -114,11 +131,13 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('c', Items.CALCITE)
                         .unlockedBy(getHasName(Items.CALCITE), has(Items.CALCITE))
                         .save(output);
+
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CALCITE_SLABS, 6)
                         .pattern("ccc")
                         .define('c', Items.CALCITE)
                         .unlockedBy(getHasName(Items.CALCITE), has(Items.CALCITE))
                         .save(output);
+
                 shaped(RecipeCategory.BUILDING_BLOCKS, Items.CALCITE, 4)
                         .pattern("dw")
                         .pattern("wd")
@@ -126,24 +145,29 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('w', Items.DYE.white())
                         .unlockedBy(getHasName(Items.DIORITE), has(Items.DIORITE ))
                         .save(output);
+
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DIRT_SLAB, 6)
                         .pattern("ddd")
                         .define('d', Items.DIRT)
                         .unlockedBy(getHasName(Items.DIRT), has(Items.DIRT))
                         .save(output);
+
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.COARSE_DIRT_SLAB, 6)
                         .pattern("ddd")
                         .define('d', Items.COARSE_DIRT)
                         .unlockedBy(getHasName(Items.COARSE_DIRT), has(Items.COARSE_DIRT))
                         .save(output);
 
-                //armor
+                // ARMOR
+                // 1.Refined Helmet
                 shaped(RecipeCategory.COMBAT, ModItems.REFINED_HELMET, 1)
                         .pattern("rrr")
                         .pattern("r r")
                         .define('r', ModItems.Refined_Ingot)
                         .unlockedBy(getHasName(ModItems.Refined_Ingot), has(ModItems.Refined_Ingot))
                         .save(output);
+
+                // 2.Refined Chestplate
                 shaped(RecipeCategory.COMBAT, ModItems.REFINED_CHESTPLATE, 1)
                         .pattern("r r")
                         .pattern("rrr")
@@ -151,6 +175,8 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('r', ModItems.Refined_Ingot)
                         .unlockedBy(getHasName(ModItems.Refined_Ingot), has(ModItems.Refined_Ingot))
                         .save(output);
+
+                // 3.Refined Leggings
                 shaped(RecipeCategory.COMBAT, ModItems.REFINED_LEGGINGS, 1)
                         .pattern("rrr")
                         .pattern("r r")
@@ -158,6 +184,8 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('r', ModItems.Refined_Ingot)
                         .unlockedBy(getHasName(ModItems.Refined_Ingot), has(ModItems.Refined_Ingot))
                         .save(output);
+
+                // 4.Refined Boots
                 shaped(RecipeCategory.COMBAT, ModItems.REFINED_BOOTS, 1)
                         .pattern("r r")
                         .pattern("r r")

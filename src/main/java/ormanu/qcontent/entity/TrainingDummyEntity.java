@@ -110,6 +110,7 @@ public class TrainingDummyEntity extends PathfinderMob {
             sp.connection.send(new ClientboundSetActionBarTextPacket(
                     Component.literal(String.format("Damage: %.2f", dealt))
             ));
+            ormanu.qcontent.advancement.ModCriteria.HIT_TRAINING_DUMMY.trigger(sp);
         }
 
         // particles at “chest height”

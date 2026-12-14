@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_refined_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "qcontent:refined_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "translate": "advancements.qcontent.root.description"
+    },
+    "icon": {
+      "id": "qcontent:refined_ingot"
+    },
+    "title": {
+      "translate": "advancements.qcontent.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_refined_ingot"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

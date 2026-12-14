@@ -37,6 +37,7 @@ public class RefinedSwordItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay displayComponent, Consumer<Component> textConsumer, TooltipFlag type) {
         textConsumer.accept(Component.translatable("itemTooltip.qcontent.refinedsword").withStyle(ChatFormatting.RED));

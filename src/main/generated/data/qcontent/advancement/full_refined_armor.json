@@ -1,0 +1,42 @@
+{
+  "parent": "qcontent:root",
+  "criteria": {
+    "has_all_refined_armor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "qcontent:refined_helmet"
+          },
+          {
+            "items": "qcontent:refined_chestplate"
+          },
+          {
+            "items": "qcontent:refined_leggings"
+          },
+          {
+            "items": "qcontent:refined_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.qcontent.full_refined_armor.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "qcontent:refined_chestplate"
+    },
+    "title": {
+      "translate": "advancements.qcontent.full_refined_armor.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_all_refined_armor"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

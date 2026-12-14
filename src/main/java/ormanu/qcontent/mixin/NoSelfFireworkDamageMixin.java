@@ -11,13 +11,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(LivingEntity.class) // Target LivingEntity instead of Player
+@Mixin(LivingEntity.class)
 public class NoSelfFireworkDamageMixin {
 
     @Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
     private void qcontent$noSelfFireworkDamage(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
-
-        // Check if the entity taking damage is a player
         if (!((Object) this instanceof Player player)) return;
 
         Entity direct = source.getDirectEntity();
@@ -25,7 +23,6 @@ public class NoSelfFireworkDamageMixin {
 
         Entity owner = rocket.getOwner();
         if (owner == player) {
-            // Cancel the damage from your own firework rocket
             cir.setReturnValue(false);
         }
     }

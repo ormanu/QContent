@@ -17,6 +17,7 @@ public class QContentDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(QBlockLootTableProvider::new);
 		pack.addProvider(QEnchantmentGenerator::new);
 		pack.addProvider(QEnchantmentTagProvider::new);
+		pack.addProvider(QAdvancementProvider::new);
 	}
 
 	@Override

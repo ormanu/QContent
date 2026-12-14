@@ -37,6 +37,6 @@ public class QBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
     }
 
     private static ResourceKey<Block> key(Block block) {
-        return block.builtInRegistryHolder().key();
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
     }
 }

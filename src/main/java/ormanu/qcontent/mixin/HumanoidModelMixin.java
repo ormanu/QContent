@@ -18,6 +18,7 @@ import ormanu.qcontent.items.ModItems;
 public class HumanoidModelMixin<T extends HumanoidRenderState> {
     @Shadow @Final public ModelPart rightArm;
     @Shadow @Final public ModelPart leftArm;
+    @Shadow @Final public ModelPart body;
 
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("TAIL"))
     private void qcontent$applyTwoHandPose(T state, CallbackInfo ci) {
@@ -34,23 +35,18 @@ public class HumanoidModelMixin<T extends HumanoidRenderState> {
             if (mainHand.is(ModItems.RefinedSword) || offHand.is(ModItems.RefinedSword)) {
                 qcontent$applyRefinedFrontParryPose(rightHanded);
             } else {
-                qcontent$applyParryPose(rightHanded); // your existing longsword sideways parry
+                qcontent$applyParryPose(rightHanded);
             }
             return;
         }
 
-        if (state.ticksUsingItem > 0.0F) {
-            // The main arm will already be swinging (vanilla).
-            // We make the support arm "follow" so it doesn't float or snap.
-            if (rightHanded) {
-                qcontent$followSwingSupportArm(false, state.ticksUsingItem); // lock/follow LEFT arm
-            } else {
-                qcontent$followSwingSupportArm(true, state.ticksUsingItem);  // lock/follow RIGHT arm
-            }
-            return;
-        }
-
+        // 1. Always start from the two-handed idle pose so start (0.0) and end (1.0) match seamlessly
         qcontent$applyIdlePose(rightHanded, state.ageInTicks);
+
+        // 2. Smoothly layer the two-handed swing on top when attacking
+        if (state.swingAnimation > 0.0F) {
+            qcontent$applyTwoHandSwing(rightHanded, state.swingAnimation);
+        }
     }
 
     @Unique
@@ -89,25 +85,39 @@ public class HumanoidModelMixin<T extends HumanoidRenderState> {
      * lockRightArm = false -> left arm is support arm
      */
     @Unique
-    private void qcontent$followSwingSupportArm(boolean lockRightArm, float attackTime) {
-        // 0..1-ish. Higher = more glued to the swing.
-        float follow = 0.75F;
+    private void qcontent$applyTwoHandSwing(boolean rightHanded, float swingAnimation) {
+        // Pure bell curve: strictly 0.0 at t=0.0 AND strictly 0.0 at t=1.0
+        float s = Mth.sin(swingAnimation * (float) Math.PI);
+        // Smooth ease-in / ease-out envelope (zero velocity at both ends!)
+        float envelope = s * s;
 
-        // Tiny offsets that define the "grip" relationship between arms.
-        float xOffset = -0.25F;
-        float yOffset = lockRightArm ? -0.70F : 0.70F;
-        float zOffset = lockRightArm ? 0.05F : -0.05F;
+        // Asymmetric wind-up -> slash curve that STILL hits 0.0 at both t=0.0 and t=1.0
+        // sin(PI * t) * cos(PI * t) = 0.5 * sin(2 * PI * t), which is 0 at t=0, 0.5, and 1.0!
+        float windAndSlash = Mth.sin(swingAnimation * (float) Math.PI * 2.0F);
 
-        if (lockRightArm) {
-            // Right arm is support -> follow left arm swing
-            this.rightArm.xRot = Mth.lerp(follow, this.rightArm.xRot, this.leftArm.xRot + xOffset);
-            this.rightArm.yRot = Mth.lerp(follow, this.rightArm.yRot, this.leftArm.yRot + yOffset);
-            this.rightArm.zRot = Mth.lerp(follow, this.rightArm.zRot, this.leftArm.zRot + zOffset);
+        if (rightHanded) {
+            // Pull up slightly first (-windAndSlash), then cleave down (+envelope)
+            this.rightArm.xRot += (-0.45F * windAndSlash) + (0.75F * envelope);
+            this.rightArm.yRot += -0.45F * envelope;
+            this.rightArm.zRot += -0.20F * envelope;
+
+            // Smoothly twist the torso with the two-handed swing (overwriting vanilla's snappy body twist)
+            this.body.yRot = -0.25F * envelope;
+
+            // Keep left (support) arm glued to the grip
+            this.leftArm.xRot = this.rightArm.xRot - 0.30F;
+            this.leftArm.yRot = this.rightArm.yRot + 0.80F;
+            this.leftArm.zRot = this.rightArm.zRot;
         } else {
-            // Left arm is support -> follow right arm swing
-            this.leftArm.xRot = Mth.lerp(follow, this.leftArm.xRot, this.rightArm.xRot + xOffset);
-            this.leftArm.yRot = Mth.lerp(follow, this.leftArm.yRot, this.rightArm.yRot + yOffset);
-            this.leftArm.zRot = Mth.lerp(follow, this.leftArm.zRot, this.rightArm.zRot + zOffset);
+            this.leftArm.xRot += (-0.45F * windAndSlash) + (0.75F * envelope);
+            this.leftArm.yRot += 0.45F * envelope;
+            this.leftArm.zRot += 0.20F * envelope;
+
+            this.body.yRot = 0.25F * envelope;
+
+            this.rightArm.xRot = this.leftArm.xRot - 0.30F;
+            this.rightArm.yRot = this.leftArm.yRot - 0.80F;
+            this.rightArm.zRot = this.leftArm.zRot;
         }
     }
 

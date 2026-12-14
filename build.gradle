@@ -22,12 +22,6 @@ repositories {
 		url = 'https://maven.nucleoid.xyz/releases'
 	}
 
-	//ladysnake
-	maven {
-		name = 'Ladysnake Mods'
-		url = 'https://maven.ladysnake.org/releases'
-	}
-
 	//maven {
 	//	url = "https://api.modrinth.com/maven"
 	//}
@@ -81,6 +75,7 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
+	it.options.compilerArgs << "-Xlint:deprecation"
 }
 
 java {

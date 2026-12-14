@@ -5,8 +5,10 @@
   "mixins": [
     "CrossbowItemMixin",
     "LivingEntityAirAccelerationMixin",
+    "LivingEntityMixin",
     "NoSelfFireworkDamageMixin",
     "ParryMixin",
+    "PlayerProjectileMixin",
     "PlayerReachMixin",
     "PlayerScythePullMixin",
     "PlayerSweepParticleMixin"

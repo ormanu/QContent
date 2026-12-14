@@ -1,0 +1,26 @@
+{
+  "parent": "qcontent:root",
+  "criteria": {
+    "rocket_jumped": {
+      "trigger": "qcontent:rocket_jump"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.qcontent.rocket_jump.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:firework_rocket"
+    },
+    "title": {
+      "translate": "advancements.qcontent.rocket_jump.title"
+    }
+  },
+  "requirements": [
+    [
+      "rocket_jumped"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

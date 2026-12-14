@@ -62,6 +62,12 @@ public class BackpackItem extends Item {
         return getSlots(stack) / 9;
     }
 
+    private static void checkMaxPocketsAdvancement(ServerPlayer player, ItemStack stack) {
+        if (getDeepPocketsLevel(stack) >= 3) {
+            ormanu.qcontent.advancement.ModCriteria.MAX_POUCH.trigger(player);
+        }
+    }
+
     /* =========================
        OPEN BACKPACK
        ========================= */
@@ -88,6 +94,8 @@ public class BackpackItem extends Item {
                             new BackpackMenu(containerId, playerInventory, container, slotIndex, rows),
                     stack.getHoverName()
             ));
+
+            checkMaxPocketsAdvancement(serverPlayer, stack);
 
             level.playSound(null, player.blockPosition(),
                     SoundEvents.BUNDLE_INSERT,
@@ -147,7 +155,7 @@ public class BackpackItem extends Item {
 
         return (int) contents.nonEmptyItemCopyStream().count();
     }
-
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(ItemStack stack,
                                 TooltipContext context,

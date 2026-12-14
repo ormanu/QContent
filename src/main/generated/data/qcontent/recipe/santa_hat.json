@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "r": "minecraft:red_dye",
+    "w": "minecraft:white_dye"
+  },
+  "pattern": [
+    " rw",
+    " w "
+  ],
+  "result": {
+    "id": "qcontent:santa_hat"
+  }
+}

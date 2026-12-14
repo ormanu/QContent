@@ -3,6 +3,7 @@ package ormanu.qcontent.items.custom;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -107,6 +108,8 @@ public class LongSwordItem extends Item {
         return false;
     }
     private void performCleave(Level level, Player player, int chargeTime) {
+        if (!(level instanceof ServerLevel serverLevel)) return;
+
         double range = 4.0;
         double radius = 3.0;
         float baseDamage = 7.5F;
@@ -120,8 +123,10 @@ public class LongSwordItem extends Item {
                 center.x + radius, center.y + 1.5, center.z + radius
         );
 
-        List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, area,
+        List<LivingEntity> targets = serverLevel.getEntitiesOfClass(LivingEntity.class, area,
                 entity -> entity != player && entity.isAlive());
+
+        DamageSource source = player.damageSources().playerAttack(player);
 
         for (LivingEntity target : targets) {
             Vec3 toTarget = target.position().subtract(player.position()).normalize();
@@ -129,12 +134,12 @@ public class LongSwordItem extends Item {
 
             // only hit targets in front of player
             if (dot > 0.4 && player.distanceTo(target) <= range) {
-                target.hurt(player.damageSources().playerAttack(player), baseDamage + bonusDamage);
-                assert lastDamageSource != null;
-                target.knockback(0.8F, player.getX() - target.getX(), player.getZ() - target.getZ(), lastDamageSource,2);
+                target.hurtServer(serverLevel, source, baseDamage + bonusDamage);
+                target.knockback(0.8F, player.getX() - target.getX(), player.getZ() - target.getZ(), source, 2);
             }
         }
     }
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay displayComponent, Consumer<Component> textConsumer, TooltipFlag type) {
         textConsumer.accept(Component.translatable("itemTooltip.qcontent.longsword").withStyle(ChatFormatting.DARK_AQUA));

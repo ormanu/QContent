@@ -1,0 +1,6 @@
+// 26.3	-999999999-01-01T00:00:00	QContent/Tags for minecraft:block
+531bafa7ac75d07e34bf216c86cf86001cd786d5 data/minecraft/tags/block/mineable/hoe.json
+15519a2b808a49230bad69a4e7a10559a4f57b3f data/minecraft/tags/block/mineable/pickaxe.json
+531bafa7ac75d07e34bf216c86cf86001cd786d5 data/minecraft/tags/block/mineable/shovel.json
+fa98b807fafd420faf71046aa2917887322ad45e data/minecraft/tags/block/slabs.json
+32e3818e263f1f020ac00a6740da4c4e04d1dcae data/minecraft/tags/block/stairs.json

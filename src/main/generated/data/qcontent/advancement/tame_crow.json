@@ -1,0 +1,26 @@
+{
+  "parent": "qcontent:training_dummy",
+  "criteria": {
+    "tamed_crow": {
+      "trigger": "qcontent:tame_crow"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.qcontent.tame_crow.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "qcontent:crow_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.qcontent.tame_crow.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_crow"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

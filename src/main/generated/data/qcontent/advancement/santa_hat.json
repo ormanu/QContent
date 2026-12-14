@@ -1,0 +1,33 @@
+{
+  "parent": "qcontent:root",
+  "criteria": {
+    "has_santa_hat": {
+      "conditions": {
+        "items": [
+          {
+            "items": "qcontent:santa_hat"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.qcontent.santa_hat.description"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "qcontent:santa_hat"
+    },
+    "title": {
+      "translate": "advancements.qcontent.santa_hat.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_santa_hat"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

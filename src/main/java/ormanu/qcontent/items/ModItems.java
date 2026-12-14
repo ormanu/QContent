@@ -82,6 +82,20 @@ public class ModItems {
             new Item.Properties().stacksTo(1).enchantable(15)
     );
 
+    public static final Item SANTA_HAT = registerItem("santa_hat",
+            properties -> new SantaHatItem(
+                    properties.component(
+                            TrinketDataComponents.EQUIPMENT,
+                            TrinketEquippable.DEFAULT
+                                    .withSlots("head/hat")
+                                    .withEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
+                                    .withSwappable(true)
+                                    .withEquipOnInteract(false)
+                    )
+            ),
+            new Item.Properties().stacksTo(1)
+    );
+
     public static final Item REFINED_HELMET = registerItem(
             "refined_helmet",
             RefinedHelmetItem::new,
@@ -138,6 +152,7 @@ public class ModItems {
                 output.accept(ModItems.REFINED_LEGGINGS);
                 output.accept(ModItems.REFINED_BOOTS);
                 output.accept(ModItems.POUCH);
+                output.accept(ModItems.SANTA_HAT);
                 output.accept(Blocks.CALCITE);
                 output.accept(ModBlocks.CALCITE_STAIRS);
                 output.accept(ModBlocks.CALCITE_SLABS);

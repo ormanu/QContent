@@ -16,11 +16,10 @@
   "tag.item.qcontent.crow_scavenge": "Crow Scavenge Items",
   "tag.item.qcontent.pouch_enchantable": "Pouch Enchantable",
 
-  "itemTooltip.qcontent.refinedsword": "Parry heavy attacks",
-  "itemTooltip.qcontent.scythe": "Pull enemies to you with increased reach",
-  "itemTooltip.qcontent.v2trident": "Riptide anywhere at a cost",
-  "itemTooltip.qcontent.longsword": "Cleave ability for crowd control",
-  "itemTooltip.qcontent.cardboard_box": "You can hide in the box and spy on some people",
+  "itemTooltip.qcontent.refinedsword": "Deflects and parries heavy strikes",
+  "itemTooltip.qcontent.scythe": "Extended reach; yanks targets toward you",
+  "itemTooltip.qcontent.v2trident": "Launch with Riptide anywhere—at a cost",
+  "itemTooltip.qcontent.longsword": "Wide sweeping cleaves for crowd control",
 
   "block.qcontent.teddybear": "Teddy Bear",
   "block.qcontent.calcite_stairs": "Calcite Stairs",
@@ -31,7 +30,9 @@
   "entity.qcontent.crow": "Crow",
 
   "enchantment.qcontent.deep_pockets": "Deep Pockets",
-  "enchantment.qcontent.deep_pockets.desc": "Makes the pouch bigger",
+  "enchantment.qcontent.deep_pockets.desc": "Makes the pouch larger",
+  "enchantment.qcontent.skyburst": "Skyburst",
+  "enchantment.qcontent.skyburst.desc": "Launches the user with firework recoil; only loads fireworks",
 
   "item.qcontent.longsword": "Echo Longsword",
   "item.qcontent.v2trident": "V2 Riptide",
@@ -46,7 +47,7 @@
   "item.qcontent.refined_leggings": "Refined Leggings",
   "item.qcontent.refined_boots": "Refined Boots",
   "item.qcontent.pouch": "Pouch",
-
+  "item.qcontent.santa_hat": "Santa's Hat",
 
   "qcontent.midnightconfig.title": "QContent Config",
   "qcontent.midnightconfig.fireworkRecoilPower" : "Firework Recoil Power",
@@ -54,5 +55,26 @@
   "qcontent.midnightconfig.airAcceleration" : "Air Acceleration",
   "qcontent.midnightconfig.maxAirSpeed" : "Max Air Speed",
   "qcontent.midnightconfig.magnet_range": "Magnet Pick-up Range",
-  "qcontent.midnightconfig.magnet_items": "Magnet Max Items"
+  "qcontent.midnightconfig.magnet_items": "Magnet Max Items",
+
+  "advancements.qcontent.root.title": "Wait, This Isn't Vanilla",
+  "advancements.qcontent.root.description": "Obtain your first Refined Ingot",
+
+  "advancements.qcontent.rocket_jump.title": "Who Needs an Elytra?",
+  "advancements.qcontent.rocket_jump.description": "Launch yourself into the sky with a Skyburst crossbow",
+
+  "advancements.qcontent.full_refined_armor.title": "Netherite Who?",
+  "advancements.qcontent.full_refined_armor.description": "Collect a full set of Refined Armor",
+
+  "advancements.qcontent.training_dummy.title": "Emotional Support Target",
+  "advancements.qcontent.training_dummy.description": "Test your strength on a helpless Training Dummy",
+
+  "advancements.qcontent.tame_crow.title": "Ca-Caw!",
+  "advancements.qcontent.tame_crow.description": "Befriend a Crow",
+
+  "advancements.qcontent.bottomless_pockets.title": "Bottomless Pockets",
+  "advancements.qcontent.bottomless_pockets.description": "Enchant a Pouch with Deep Pockets III",
+
+  "advancements.qcontent.santa_hat.title": "Wrong Season, Right Vibe",
+  "advancements.qcontent.santa_hat.description": "Obtain a Santa Hat"
 }

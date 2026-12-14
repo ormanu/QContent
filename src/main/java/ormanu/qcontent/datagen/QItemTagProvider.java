@@ -80,6 +80,6 @@ public class QItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
     }
 
     private static ResourceKey<Item> key(Item item) {
-        return item.builtInRegistryHolder().key();
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getResourceKey(item).orElseThrow();
     }
 }

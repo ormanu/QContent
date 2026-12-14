@@ -14,6 +14,8 @@ public class RefinedHelmetItem extends Item {
     public RefinedHelmetItem(Properties properties) {
         super(properties);
     }
+
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay displayComponent, Consumer<Component> textConsumer, TooltipFlag type) {
         textConsumer.accept(

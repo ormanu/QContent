@@ -235,7 +235,10 @@ public class CrowEntity extends TamableAnimal implements GeoEntity {
                 if (this.random.nextInt(5) == 0) { // 20% chance
                     this.tame(player);
                     this.setOrderedToSit(true);
-                    this.level().broadcastEntityEvent(this, (byte)7); // hearts
+                    this.level().broadcastEntityEvent(this, (byte)7);
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        ormanu.qcontent.advancement.ModCriteria.TAME_CROW.trigger(serverPlayer);
+                    }// hearts
                 } else {
                     this.level().broadcastEntityEvent(this, (byte)6); // smoke
                 }

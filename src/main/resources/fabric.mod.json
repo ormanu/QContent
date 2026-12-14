@@ -3,7 +3,7 @@
 	"id": "qcontent",
 	"version": "${version}",
 	"name": "QContent",
-	"description": "Adding things because why not! oh and fireworks launch you when shot with the crossbow",
+	"description": "A vanilla-plus expansion adding dynamic movement, expandable storage, ambient wildlife, and practical combat tools without breaking the core Minecraft feel.",
 	"authors": [
 		"ormanu"
 	],

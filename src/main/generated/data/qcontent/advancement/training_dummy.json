@@ -1,0 +1,25 @@
+{
+  "parent": "qcontent:root",
+  "criteria": {
+    "hit_training_dummy": {
+      "trigger": "qcontent:hit_training_dummy"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.qcontent.training_dummy.description"
+    },
+    "icon": {
+      "id": "qcontent:training_dummy"
+    },
+    "title": {
+      "translate": "advancements.qcontent.training_dummy.title"
+    }
+  },
+  "requirements": [
+    [
+      "hit_training_dummy"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

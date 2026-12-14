@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.item.enchantment.Enchantment;
 import ormanu.qcontent.enchantment.ModEnchantments;
@@ -41,6 +42,20 @@ public class QEnchantmentGenerator extends FabricDynamicRegistryProvider {
                                 Enchantment.dynamicCost(20, 10), // Same as the other dynamic cost, but for the maximum instead
                                 5, // The cost to apply the enchantment in an anvil, in levels
                                 EquipmentSlotGroup.ANY // The slot types in which this enchantment will be able to apply its effects
+                        )
+                )
+        );
+
+        register(context, ModEnchantments.SKYBURST,
+                Enchantment.enchantment(
+                        Enchantment.definition(
+                                context.lookup(Registries.ITEM).getOrThrow(ItemTags.CROSSBOW_ENCHANTABLE),
+                                2, // Rare weight in enchanting table
+                                1, // Max level 1 (or change to 2/3 if you want tiered launch power)
+                                Enchantment.constantCost(15),
+                                Enchantment.constantCost(50),
+                                4, // Anvil cost
+                                EquipmentSlotGroup.HAND
                         )
                 )
         );

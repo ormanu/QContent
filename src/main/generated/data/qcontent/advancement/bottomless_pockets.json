@@ -1,0 +1,27 @@
+{
+  "parent": "qcontent:root",
+  "criteria": {
+    "has_deep_pockets_3": {
+      "trigger": "qcontent:max_pouch"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.qcontent.bottomless_pockets.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "id": "qcontent:pouch"
+    },
+    "title": {
+      "translate": "advancements.qcontent.bottomless_pockets.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_deep_pockets_3"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

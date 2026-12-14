@@ -114,6 +114,7 @@ public class ScytheItem extends Item {
         );
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay displayComponent, Consumer<Component> textConsumer, TooltipFlag type) {
         textConsumer.accept(Component.translatable("itemTooltip.qcontent.scythe").withStyle(ChatFormatting.RED));
