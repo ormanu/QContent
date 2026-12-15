@@ -11,6 +11,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
@@ -60,6 +61,12 @@ public class StormTridentItem extends TridentItem {
         if (level instanceof ServerLevel serverLevel) {
             stack.hurtWithoutBreaking(1, player);
             StormTridentEntity trident = new StormTridentEntity(serverLevel, player, stack);
+
+            int originSlot = (player.getUsedItemHand() == InteractionHand.OFF_HAND)
+                    ? Inventory.SLOT_OFFHAND
+                    : player.getInventory().getSelectedSlot();
+            trident.setOriginSlot(originSlot);
+
             trident.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 2.5F, 1.0F);
             if (player.hasInfiniteMaterials()) {
                 trident.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;

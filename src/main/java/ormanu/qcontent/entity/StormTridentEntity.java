@@ -28,15 +28,18 @@ import ormanu.qcontent.mixin.ThrownTridentAccessor;
 import java.util.List;
 
 public class StormTridentEntity extends ThrownTrident {
-    private static final int STUN_DURATION_TICKS = 35;
     private static final int MOB_STUN_TICKS = 40;       // 2.0s against mobs
     private static final int PLAYER_STUN_TICKS = 20;    // 1.0s against players
-
     private static final double MOB_SHOCKWAVE_RADIUS = 4.0D;
     private static final double PLAYER_SHOCKWAVE_RADIUS = 2.5D;
-
     private static final float MOB_SHOCKWAVE_DAMAGE = 4.5F;
     private static final float PLAYER_SHOCKWAVE_DAMAGE = 2.0F;
+    private static final String ORIGIN_SLOT_TAG = "OriginSlot";
+    private int originSlot = -1;
+
+    public void setOriginSlot(int slot) {
+        this.originSlot = slot;
+    }
 
     public StormTridentEntity(EntityType<? extends ThrownTrident> entityType, Level level) {
         super(entityType, level);
@@ -61,6 +64,39 @@ public class StormTridentEntity extends ThrownTrident {
             EnchancementCompat.initThrownTrident(owner, pickupItemStack, this);
         }
     }
+
+    @Override
+    public void playerTouch(Player player) {
+        if (!this.level().isClientSide() && (this.isInGround() || this.isNoPhysics()) && this.shakeTime <= 0) {
+            if (this.tryReturnToOriginSlot(player)) {
+                player.take(this, 1);
+                this.discard();
+                return;
+            }
+        }
+        super.playerTouch(player);
+    }
+
+    private boolean tryReturnToOriginSlot(Player player) {
+        if (this.originSlot < 0) {
+            return false;
+        }
+
+        ItemStack stack = this.getPickupItem();
+        if (stack.isEmpty()) {
+            return false;
+        }
+
+        var inventory = player.getInventory();
+        if (this.originSlot < inventory.getContainerSize() && inventory.getItem(this.originSlot).isEmpty()) {
+            inventory.setItem(this.originSlot, stack.copy());
+            this.setPickupItemStack(ItemStack.EMPTY);
+            return true;
+        }
+
+        return false;
+    }
+
 
     @Override
     protected ItemStack getDefaultPickupItem() {
