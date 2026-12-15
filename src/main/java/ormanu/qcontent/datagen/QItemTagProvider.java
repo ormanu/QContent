@@ -37,7 +37,6 @@ public class QItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(key(ModItems.Scythe));
 
         builder(ItemTags.TRIDENT_ENCHANTABLE)
-                .add(key(ModItems.V2Trident))
                 .add(key(ModItems.StormTrident));
 
         builder(ItemTags.SHARP_WEAPON_ENCHANTABLE)
