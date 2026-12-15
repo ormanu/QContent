@@ -54,7 +54,7 @@ public class ModItems {
     );
 
     public static final Item V2Trident = registerItem("v2trident", V2TridentItem::new,
-            new Item.Properties().rarity(Rarity.COMMON).enchantable(30).stacksTo(1)
+            new Item.Properties().rarity(Rarity.COMMON).enchantable(30).stacksTo(1).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
     );
 
     public static final Item StormTrident = registerItem("storm_trident", StormTridentItem::new,
@@ -68,7 +68,7 @@ public class ModItems {
                                             Attributes.ATTACK_DAMAGE,
                                             new AttributeModifier(
                                                     Item.BASE_ATTACK_DAMAGE_ID,
-                                                    9.0, // +9.0 -> 10.0 total melee damage (vanilla trident is 8.0 -> 9.0)
+                                                    10.0, // +9.0 -> 10.0 total melee damage (vanilla trident is 8.0 -> 9.0)
                                                     AttributeModifier.Operation.ADD_VALUE
                                             ),
                                             EquipmentSlotGroup.MAINHAND
@@ -77,7 +77,7 @@ public class ModItems {
                                             Attributes.ATTACK_SPEED,
                                             new AttributeModifier(
                                                     Item.BASE_ATTACK_SPEED_ID,
-                                                    -2.8, // 4.0 - 2.8 = 1.2 attack speed (vanilla trident is -2.9 -> 1.1)
+                                                    -2.6, // 4.0 - 2.8 = 1.2 attack speed (vanilla trident is -2.9 -> 1.1)
                                                     AttributeModifier.Operation.ADD_VALUE
                                             ),
                                             EquipmentSlotGroup.MAINHAND
@@ -203,6 +203,10 @@ public class ModItems {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register((creativeTab) -> creativeTab.accept(ModItems.MAGNET));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+                .register((creativeTab) -> creativeTab.accept(ModItems.POUCH));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+                .register((creativeTab) -> creativeTab.accept(ModItems.SANTA_HAT));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register((creativeTab) -> creativeTab.accept(ModItems.TRAINING_DUMMY_SPAWN_EGG));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
                 .register((creativeTab) -> creativeTab.accept(ModItems.CROW_SPAWN_EGG));
@@ -215,6 +219,8 @@ public class ModItems {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
                 .register((creativeTab) -> creativeTab.accept(ModItems.V2Trident));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
+                .register((creativeTab) -> creativeTab.accept(ModItems.StormTrident));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
                 .register((creativeTab) -> creativeTab.accept(ModItems.LongSword));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
                 .register((creativeTab) -> creativeTab.accept(ModItems.REFINED_HELMET));
@@ -224,7 +230,6 @@ public class ModItems {
                 .register((creativeTab) -> creativeTab.accept(ModItems.REFINED_LEGGINGS));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
                 .register((creativeTab) -> creativeTab.accept(ModItems.REFINED_BOOTS));
-
     }
 
 }
