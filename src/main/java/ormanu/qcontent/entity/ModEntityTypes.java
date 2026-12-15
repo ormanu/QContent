@@ -27,6 +27,14 @@ public class ModEntityTypes {
                     .clientTrackingRange(10)
     );
 
+    public static final EntityType<StormTridentEntity> STORM_TRIDENT = register(
+            "storm_trident",
+            EntityType.Builder.<StormTridentEntity>of(StormTridentEntity::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F)
+                    .clientTrackingRange(4)
+                    .updateInterval(20)
+    );
+
     private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(QContent.MOD_ID, name));
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));

@@ -46,6 +46,7 @@ public class QContentClient implements ClientModInitializer {
         ModEntityModelLayers.registerModelLayers();
         EntityRenderers.register(ModEntityTypes.CROW, CrowGeoRenderer::new);
         EntityRenderers.register(ModEntityTypes.TRAINING_DUMMY, TrainingDummyRenderer::new);
+        EntityRenderers.register(ModEntityTypes.STORM_TRIDENT, StormTridentRenderer::new);
 
         BackpackTrinketRenderer pouchrenderer = new BackpackTrinketRenderer();
         TrinketRendererRegistry.registerRenderer(ModItems.POUCH, pouchrenderer);

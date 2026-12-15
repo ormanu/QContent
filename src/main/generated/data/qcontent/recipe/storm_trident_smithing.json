@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:enchanted_golden_apple",
+  "base": "minecraft:trident",
+  "result": {
+    "id": "qcontent:storm_trident"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

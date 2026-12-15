@@ -89,6 +89,11 @@
     "firstperson_lefthand": {
       "rotation": [0, -85, 15],
       "translation": [3, -11, 3]
+    },
+    "fixed": {
+      "rotation": [0, 0, 135],
+      "translation": [4, 3.5, 0],
+      "scale": [1.0, 1.0, 1.0]
     }
   }
 }

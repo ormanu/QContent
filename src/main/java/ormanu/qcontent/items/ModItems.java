@@ -5,6 +5,7 @@ import eu.pb4.trinkets.api.component.TrinketEquippable;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -12,7 +13,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Blocks;
 import ormanu.qcontent.QContent;
@@ -50,6 +55,35 @@ public class ModItems {
 
     public static final Item V2Trident = registerItem("v2trident", V2TridentItem::new,
             new Item.Properties().rarity(Rarity.COMMON).enchantable(30).stacksTo(1)
+    );
+
+    public static final Item StormTrident = registerItem("storm_trident", StormTridentItem::new,
+            new Item.Properties()
+                    .rarity(Rarity.EPIC)
+                    .enchantable(30)
+                    .stacksTo(1)
+                    .attributes(
+                            ItemAttributeModifiers.builder()
+                                    .add(
+                                            Attributes.ATTACK_DAMAGE,
+                                            new AttributeModifier(
+                                                    Item.BASE_ATTACK_DAMAGE_ID,
+                                                    9.0, // +9.0 -> 10.0 total melee damage (vanilla trident is 8.0 -> 9.0)
+                                                    AttributeModifier.Operation.ADD_VALUE
+                                            ),
+                                            EquipmentSlotGroup.MAINHAND
+                                    )
+                                    .add(
+                                            Attributes.ATTACK_SPEED,
+                                            new AttributeModifier(
+                                                    Item.BASE_ATTACK_SPEED_ID,
+                                                    -2.8, // 4.0 - 2.8 = 1.2 attack speed (vanilla trident is -2.9 -> 1.1)
+                                                    AttributeModifier.Operation.ADD_VALUE
+                                            ),
+                                            EquipmentSlotGroup.MAINHAND
+                                    )
+                                    .build()
+                    )
     );
 
     public static final Item Refined_Ingot = registerItem("refined_ingot", Item::new,
@@ -138,24 +172,24 @@ public class ModItems {
             .icon(() -> new ItemStack(ModItems.Refined_Ingot))
             .title(Component.translatable("creativeTab.qcontent"))
             .displayItems((params, output) -> {
-                output.accept(ModItems.LongSword);
-                output.accept(ModItems.V2Trident);
-                output.accept(ModItems.Scythe);
                 output.accept(ModItems.Refined_Ingot);
-                output.accept(ModItems.RefinedSword);
-                output.accept(ModBlocks.TeddyBear);
-                output.accept(ModItems.CROW_SPAWN_EGG);
-                output.accept(ModItems.TRAINING_DUMMY_SPAWN_EGG);
-                output.accept(ModItems.MAGNET);
                 output.accept(ModItems.REFINED_HELMET);
                 output.accept(ModItems.REFINED_CHESTPLATE);
                 output.accept(ModItems.REFINED_LEGGINGS);
                 output.accept(ModItems.REFINED_BOOTS);
+                output.accept(ModItems.Scythe);
+                output.accept(ModItems.RefinedSword);
+                output.accept(ModItems.LongSword);
+                output.accept(ModItems.V2Trident);
+                output.accept(ModItems.StormTrident);
+                output.accept(ModItems.MAGNET);
                 output.accept(ModItems.POUCH);
                 output.accept(ModItems.SANTA_HAT);
-                output.accept(Blocks.CALCITE);
-                output.accept(ModBlocks.CALCITE_STAIRS);
+                output.accept(ModItems.TRAINING_DUMMY_SPAWN_EGG);
+                output.accept(ModItems.CROW_SPAWN_EGG);
+                output.accept(ModBlocks.TeddyBear);
                 output.accept(ModBlocks.CALCITE_SLABS);
+                output.accept(ModBlocks.CALCITE_STAIRS);
                 output.accept(ModBlocks.DIRT_SLAB);
                 output.accept(ModBlocks.COARSE_DIRT_SLAB);
             })

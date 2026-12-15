@@ -1,7 +1,7 @@
 package ormanu.qcontent;
 
+import eu.midnightdust.lib.config.MidnightConfig;
 import net.fabricmc.api.ModInitializer;
-
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -29,14 +29,14 @@ public class QContent implements ModInitializer {
 	@Override
 	public void onInitialize() {
 
-		eu.midnightdust.lib.config.MidnightConfig.init("qcontent", QConfig.class);
+		MidnightConfig.register("qcontent", QConfig.class);
 		ModItems.initialize();
 		ModSounds.initialize();
 		ModBlocks.initialize();
 		ModSpawns.initialize();
 		ModNetworks.initialize();
 		ModCriteria.initialize();
-		//ModDataComponents.initialize();
+		ModDataComponents.initialize();
 
 		ModEntityTypes.registerModEntityTypes();
 		ModEntityTypes.registerAttributes();

@@ -21,7 +21,7 @@
         "when": "fixed",
         "model": {
           "type": "minecraft:model",
-          "model": "qcontent:item/v2trident_inventory"
+          "model": "qcontent:item/v2trident"
         }
       }
     ],

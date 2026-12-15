@@ -11,7 +11,8 @@
     "PlayerProjectileMixin",
     "PlayerReachMixin",
     "PlayerScythePullMixin",
-    "PlayerSweepParticleMixin"
+    "PlayerSweepParticleMixin",
+    "ThrownTridentAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

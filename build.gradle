@@ -38,6 +38,19 @@ repositories {
 			}
 			filter { includeGroupAndSubgroups('com.geckolib') }
 		}
+    //modrinth??
+		maven {
+			name = "Modrinth"
+			url = "https://api.modrinth.com/maven"
+			content {
+				includeGroup "maven.modrinth"
+			}
+		}
+    //cca
+	    maven {
+	    	name = "Ladysnake"
+	    	url = "https://maven.ladysnake.org/releases"
+	    }
 
 }
 
@@ -56,13 +69,16 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	implementation("com.terraformersmc:modmenu:21.0.0")
-	implementation include ("eu.midnightdust:midnightlib:1.9.3+26.3-fabric")
+	implementation("com.terraformersmc:modmenu:21.0.3")
+	implementation include ("eu.midnightdust:midnightlib:1.10.1+26.3-fabric")
 
 	implementation "com.geckolib:geckolib-fabric-${minecraft_version}:${geckolibVersion}"
 
 	implementation "eu.pb4:trinkets:${trinkets_version}"
 
+	// Compile against Enchancement for EnchancementCompat (optional at runtime)
+	compileOnly "maven.modrinth:enchancement:26.3-r5"
+	compileOnly "org.ladysnake.cardinal-components-api:cardinal-components-api:8.1.0"
 }
 
 processResources {

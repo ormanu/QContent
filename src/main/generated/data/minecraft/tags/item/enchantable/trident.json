@@ -1,5 +1,6 @@
 {
   "values": [
-    "qcontent:v2trident"
+    "qcontent:v2trident",
+    "qcontent:storm_trident"
   ]
 }

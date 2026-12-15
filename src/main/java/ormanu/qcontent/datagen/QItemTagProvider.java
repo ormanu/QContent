@@ -37,14 +37,19 @@ public class QItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(key(ModItems.Scythe));
 
         builder(ItemTags.TRIDENT_ENCHANTABLE)
-                .add(key(ModItems.V2Trident));
+                .add(key(ModItems.V2Trident))
+                .add(key(ModItems.StormTrident));
+
+        builder(ItemTags.SHARP_WEAPON_ENCHANTABLE)
+                .add(key(ModItems.StormTrident));
 
         builder(REFINED_REPAIR)
                 .add(key(ModItems.Refined_Ingot));
 
         builder(EXTENDED_REACH)
                 .add(key(ModItems.Scythe))
-                .add(key(ModItems.RefinedSword));
+                .add(key(ModItems.RefinedSword))
+                .add(key(ModItems.LongSword));
 
         builder(CROW_SCAVENGE)
                 .add(key(Items.WHEAT_SEEDS))

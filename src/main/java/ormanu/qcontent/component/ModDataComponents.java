@@ -6,16 +6,15 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
-import ormanu.qcontent.QContent;
 
 public class ModDataComponents {
 
-    public static final DataComponentType<Long> STORM_COOLDOWN_END = Registry.register(
+    public static final DataComponentType<Integer> STORM_TRIDENT_COOLDOWN = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
-            Identifier.fromNamespaceAndPath(QContent.MOD_ID, "storm_cooldown_end"),
-            DataComponentType.<Long>builder()
-                    .persistent(Codec.LONG)
-                    .networkSynchronized(ByteBufCodecs.VAR_LONG)
+            Identifier.fromNamespaceAndPath("qcontent", "storm_trident_cooldown"),
+            DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
                     .build()
     );
 

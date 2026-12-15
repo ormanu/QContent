@@ -1,14 +1,15 @@
 // 26.3	-999999999-01-01T00:00:00	QContent/Tags for minecraft:item
 4a1905a73ed28626f306d9e8fc3b43bbbb2fdf64 data/minecraft/tags/item/chest_armor.json
 a5453bfe500a7fd45dcd30c2222e16f6c631b17d data/minecraft/tags/item/enchantable/armor.json
-12a04a6761d7e7f6510cdac6355d906b017cecbe data/minecraft/tags/item/enchantable/trident.json
+86a8bec435a0820dbb9d5ebee9069b2dd609d921 data/minecraft/tags/item/enchantable/sharp_weapon.json
+090ee3b82184f6de72aa2f5b88d2235582e85b85 data/minecraft/tags/item/enchantable/trident.json
 31f6911810e208db5617b5c8085604f087834652 data/minecraft/tags/item/foot_armor.json
 e1eced1f063e022c1a7105668bac8bcad993f23f data/minecraft/tags/item/head_armor.json
 657982f83d84f469294846c4cd080cd54fd80366 data/minecraft/tags/item/hoes.json
 b3c7e7a17a37f4f1a652409f3b987bea48ded0de data/minecraft/tags/item/leg_armor.json
 fab3b8579d98d6ad86db1421791de28cad9baf2a data/minecraft/tags/item/swords.json
 2f6edd6ce18ae3b1eb4f5d9afd2429bf0dfcc472 data/qcontent/tags/item/crow_scavenge.json
-23a74d86b1e8c8c81944c755766d1485702d0d54 data/qcontent/tags/item/extended_reach.json
+5a2d0a229921dcc360c820aa87d59b07c55f8646 data/qcontent/tags/item/extended_reach.json
 1db84f196caef3de5b1195ea7eacfdc4c6bc1f56 data/qcontent/tags/item/pouch_enchantable.json
 067ca0029238604fc4f002f50f70094cd2bb9429 data/qcontent/tags/item/refined_repair.json
 1db84f196caef3de5b1195ea7eacfdc4c6bc1f56 data/trinkets/tags/item/chest/back.json

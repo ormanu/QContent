@@ -8,10 +8,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import ormanu.qcontent.blocks.ModBlocks;
 import ormanu.qcontent.items.ModItems;
@@ -113,6 +115,16 @@ public class QRecipeProvider extends FabricRecipeProvider {
                         .define('r', Items.REDSTONE)
                         .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                         .save(output);
+
+                SmithingTransformRecipeBuilder.smithing(
+                                Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                                Ingredient.of(Items.TRIDENT),
+                                Ingredient.of(Items.ENCHANTED_GOLDEN_APPLE),
+                                RecipeCategory.COMBAT,
+                                ModItems.StormTrident
+                        )
+                        .unlocks("has_enchanted_golden_apple", has(Items.ENCHANTED_GOLDEN_APPLE))
+                        .save(output, "storm_trident_smithing");
 
                 // BLOCKS
                 shaped(RecipeCategory.DECORATIONS, ModBlocks.TeddyBear, 1)
