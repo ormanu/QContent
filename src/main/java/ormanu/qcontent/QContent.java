@@ -14,6 +14,7 @@ import ormanu.qcontent.blocks.ModBlocks;
 import ormanu.qcontent.component.ModDataComponents;
 import ormanu.qcontent.config.QConfig;
 import ormanu.qcontent.entity.ModEntityTypes;
+import ormanu.qcontent.event.ModLootTweaks;
 import ormanu.qcontent.network.ModNetworks;
 import ormanu.qcontent.spawner.ModSpawns;
 import ormanu.qcontent.items.ModItems;
@@ -37,6 +38,7 @@ public class QContent implements ModInitializer {
 		ModNetworks.initialize();
 		ModCriteria.initialize();
 		ModDataComponents.initialize();
+		ModLootTweaks.register();
 
 		ModEntityTypes.registerModEntityTypes();
 		ModEntityTypes.registerAttributes();

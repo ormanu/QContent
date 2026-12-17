@@ -79,6 +79,7 @@ dependencies {
 	// Compile against Enchancement for EnchancementCompat (optional at runtime)
 	compileOnly "maven.modrinth:enchancement:26.3-r5"
 	compileOnly "org.ladysnake.cardinal-components-api:cardinal-components-api:8.1.0"
+	compileOnly "maven.modrinth:detail-armor-bar-reconstructed:5.3.2-26.3-fabric"
 }
 
 processResources {

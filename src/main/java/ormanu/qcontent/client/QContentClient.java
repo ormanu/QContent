@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.Identifier;
@@ -16,6 +17,7 @@ import ormanu.qcontent.client.hud.FireworkHudOverlay;
 import ormanu.qcontent.client.particle.SculkSweepParticle;
 import ormanu.qcontent.client.particle.ScytheSweepParticle;
 import ormanu.qcontent.client.render.*;
+import ormanu.qcontent.compat.DetailArmorBarCompat;
 import ormanu.qcontent.entity.ModEntityModelLayers;
 import ormanu.qcontent.entity.ModEntityTypes;
 import ormanu.qcontent.items.ModItems;
@@ -32,9 +34,12 @@ public class QContentClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-
         // HUD
         FireworkHudOverlay.register();
+        if (FabricLoader.getInstance().isModLoaded("detailabreconst")) {
+            DetailArmorBarCompat.register();
+            //System.out.println("DetailArmorBarCompat registered!");
+        }
 
         CATEGORY = KeyMapping.Category.register(
                 Identifier.fromNamespaceAndPath(QContent.MOD_ID, "qcontent")
