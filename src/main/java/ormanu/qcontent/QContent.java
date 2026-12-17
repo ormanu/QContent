@@ -38,8 +38,8 @@ public class QContent implements ModInitializer {
 		ModNetworks.initialize();
 		ModCriteria.initialize();
 		ModDataComponents.initialize();
-		ModLootTweaks.register();
 
+		ModLootTweaks.register();
 		ModEntityTypes.registerModEntityTypes();
 		ModEntityTypes.registerAttributes();
 
